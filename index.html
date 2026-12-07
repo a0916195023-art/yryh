@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的遊戲基地 | 次世代電競大廳</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Orbitron (科幻數字字體) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 自訂主題色彩變數與基礎設定 */
+        :root {
+            --theme-primary: #00f0ff;
+            --theme-secondary: #3b82f6;
+            --theme-glow: rgba(0, 240, 255, 0.45);
+            --theme-bg-accent: rgba(0, 240, 255, 0.08);
+        }
+
+        [data-theme="purple"] {
+            --theme-primary: #d946ef;
+            --theme-secondary: #8b5cf6;
+            --theme-glow: rgba(217, 70, 239, 0.45);
+            --theme-bg-accent: rgba(217, 70, 239, 0.08);
+        }
+
+        [data-theme="red"] {
+            --theme-primary: #ff2a5f;
+            --theme-secondary: #f97316;
+            --theme-glow: rgba(255, 42, 95, 0.45);
+            --theme-bg-accent: rgba(255, 42, 95, 0.08);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #07090e;
+            color: #f8fafc;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, var(--theme-bg-accent) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(30, 41, 59, 0.4) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            transition: background 0.5s ease;
+        }
+
+        .font-cyber {
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+        }
+
+        /* 主題發光工具類 */
+        .theme-text {
+            color: var(--theme-primary);
+            transition: color 0.3s ease;
+        }
+
+        .theme-border {
+            border-color: var(--theme-primary);
+            transition: border-color 0.3s ease;
+        }
+
+        .theme-bg {
+            background-color: var(--theme-primary);
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-glow-box {
+            box-shadow: 0 0 20px var(--theme-glow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .theme-btn-play {
+            background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+            box-shadow: 0 0 25px var(--theme-glow);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .theme-btn-play:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 35px var(--theme-glow);
+            filter: brightness(1.1);
+        }
+
+        /* 遊戲卡片 3D 懸停與霓虹邊框 */
+        .game-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.015);
+            border-color: var(--theme-primary);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.7), 0 0 20px var(--theme-glow);
+        }
+
+        .game-card:hover .card-art-svg {
+            transform: scale(1.08);
+        }
+
+        .card-art-svg {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 動態掃描線特效 */
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0) 50%,
+                rgba(0, 0, 0, 0.25) 50%,
+                rgba(0, 0, 0, 0.25)
+            );
+            background-size: 100% 4px;
+        }
+
+        /* 脈衝動畫 */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .status-ping {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* 啟動轉場音浪條動畫 */
+        @keyframes equalizer {
+            0%, 100% { height: 12px; }
+            50% { height: 48px; }
+        }
+        .eq-bar {
+            animation: equalizer 0.8s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--theme-primary);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950" data-theme="blue">
+
+    <!-- 頂部 HUD 導覽列 -->
+    <header class="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- 左側：主標題與玩家名稱編輯 -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <!-- 主機徽章圖示 -->
+                        <div class="w-11 h-11 rounded-xl bg-slate-900 border theme-border flex items-center justify-center theme-glow-box shrink-0">
+                            <svg class="w-6 h-6 theme-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="2" y="6" width="20" height="12" rx="4" />
+                                <path d="M6 12h4M8 10v4" stroke-linecap="round" />
+                                <circle cx="15" cy="11" r="1" fill="currentColor" />
+                                <circle cx="18" cy="13" r="1" fill="currentColor" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 class="text-xl sm:text-2xl font-black tracking-wide text-white flex items-center gap-1">
+                                    <span id="playerNameDisplay" title="點擊修改你的名字" class="cursor-pointer hover:underline decoration-dashed underline-offset-4 theme-text transition">（填入你的名字）</span>
+                                    <span>的遊戲基地</span>
+                                </h1>
+                                <!-- 編輯名字按鈕 -->
+                                <button id="editNameBtn" class="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-white/10 transition" title="自訂玩家名稱">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-400 tracking-wider font-cyber uppercase">NEXUS GAMING HUB // SYSTEM READY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：電玩狀態列、主題切換與新增遊戲按鈕 -->
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 sm:gap-4">
+                    
+                    <!-- 線上狀態與即時時鐘 -->
+                    <div class="flex items-center gap-3 bg-slate-900/90 border border-white/10 px-3.5 py-2 rounded-xl">
+                        <div class="flex items-center gap-2">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            <span class="text-xs font-bold text-emerald-400 tracking-wide">在線中</span>
+                        </div>
+                        <span class="text-slate-600">|</span>
+                        <div id="hudClock" class="font-cyber text-xs sm:text-sm font-bold text-slate-200 tracking-widest">
+                            00:00:00
+                        </div>
+                    </div>
+
+                    <!-- 玩家等級 / 經驗條 -->
+                    <div class="hidden sm:flex flex-col bg-slate-900/90 border border-white/10 px-3.5 py-1.5 rounded-xl min-w-[155px]">
+                        <div class="flex items-center justify-between text-xs mb-1">
+                            <span class="font-cyber font-extrabold theme-text">LV.42</span>
+                            <span class="text-[11px] text-slate-300 font-medium">傳奇玩家</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full theme-bg rounded-full" style="width: 78%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 主題霓虹光效切換器 -->
+                    <div class="flex items-center gap-1.5 bg-slate-900/90 border border-white/10 p-1.5 rounded-xl" title="切換霓虹光效主題">
+                        <button onclick="setTheme('blue')" data-theme-btn="blue" class="w-6 h-6 rounded-lg bg-[#00f0ff] ring-2 ring-white scale-105 transition cursor-pointer" title="深色霓虹藍"></button>
+                        <button onclick="setTheme('purple')" data-theme-btn="purple" class="w-6 h-6 rounded-lg bg-[#d946ef] opacity-60 hover:opacity-100 transition cursor-pointer" title="賽博幻紫"></button>
+                        <button onclick="setTheme('red')" data-theme-btn="red" class="w-6 h-6 rounded-lg bg-[#ff2a5f] opacity-60 hover:opacity-100 transition cursor-pointer" title="暗黑熾紅"></button>
+                    </div>
+
+                    <!-- 新增自訂遊戲按鈕 -->
+                    <button onclick="openAddModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border theme-border transition cursor-pointer shadow-lg">
+                        <svg class="w-4 h-4 theme-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>新增遊戲</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- 精選主打大橫幅 (Hero Banner) -->
+        <section id="heroBanner" class="relative rounded-3xl overflow-hidden border border-white/15 bg-slate-900/90 shadow-2xl">
+            <!-- 动态背景層 (由 JS 根據主打遊戲渲染) -->
+            <div id="heroBgVisual" class="absolute inset-0 pointer-events-none"></div>
+            <div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent pointer-events-none"></div>
+
+            <div class="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <!-- 左側遊戲資訊 -->
+                <div class="max-w-2xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full theme-bg animate-ping"></span>
+                        <span class="theme-text">本週精選主打</span>
+                        <span class="text-slate-400">•</span>
+                        <span id="heroGenre" class="text-slate-200">角色扮演 RPG</span>
+                    </div>
+
+                    <h2 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+                        賽博紀元 2099
+                    </h2>
+
+                    <p id="heroDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed line-clamp-2 sm:line-clamp-3">
+                        潛入霓虹閃爍的夜之都，改造神經義體、駭入巨型企業核心，在秩序崩壞的賽博龐克大都會書寫屬於你的傳奇篇章。
+                    </p>
+
+                    <!-- 統計數據列 -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-2 max-w-md">
+                        <div class="bg-slate-950/70 border border-white/10 rounded-2xl p-3">
+                            <div class="text-[11px] text-slate-400 mb-0.5">總遊玩時數</div>
+                            <div id="heroHours" class="font-cyber text-lg sm:text-xl font-extrabold text-white">148.5 <span class="text-xs font-normal text-slate-400">HR</span></div>
+                        </div>
+                        <div class="bg-slate-950/70 border border-white/10 rounded-2xl p-3">
+                            <div class="text-[11px] text-slate-400 mb-0.5">獎盃成就</div>
+                            <div id="heroAchievementText" class="font-cyber text-lg sm:text-xl font-extrabold theme-text">86%</div>
+                        </div>
+                        <div class="bg-slate-950/70 border border-white/10 rounded-2xl p-3">
+                            <div class="text-[11px] text-slate-400 mb-0.5">最後遊玩</div>
+                            <div id="heroLastPlayed" class="text-sm sm:text-base font-bold text-slate-200 mt-0.5">2 小時前</div>
+                        </div>
+                    </div>
+
+                    <!-- 成就進度條 -->
+                    <div class="max-w-md space-y-1.5 pt-1">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>主線與白金獎盃進度</span>
+                            <span id="heroTrophyCount" class="font-cyber text-slate-300">43 / 50 達成</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden p-0.5 border border-white/5">
+                            <div id="heroProgressBar" class="h-full theme-bg rounded-full transition-all duration-700" style="width: 86%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 行動按鈕區 -->
+                    <div class="flex flex-wrap items-center gap-4 pt-3">
+                        <button id="heroPlayBtn" class="theme-btn-play px-8 py-3.5 rounded-2xl text-slate-950 font-black text-base sm:text-lg tracking-wider flex items-center gap-2.5 cursor-pointer">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                            <span>立即啟動 PLAY</span>
+                        </button>
+                        <button id="heroDetailBtn" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm sm:text-base border border-white/15 backdrop-blur-md transition cursor-pointer">
+                            查看檔案詳情
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右側視覺徽章卡片 -->
+                <div class="hidden lg:flex items-center justify-center w-72 h-72 rounded-3xl border border-white/15 bg-slate-950/60 backdrop-blur-md p-6 relative shadow-2xl shrink-0">
+                    <div id="heroArtBadge" class="w-full h-full flex items-center justify-center"></div>
+                    <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 border border-white/10 font-cyber text-[10px] text-slate-300">
+                        4K HDR • 120FPS
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分類篩選與即時搜尋列 -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/60 border border-white/10 p-4 rounded-2xl backdrop-blur-md">
+            <!-- 分類按鈕組 -->
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+                <button data-cat="全部遊戲" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer theme-bg text-slate-950 shadow-md">
+                    全部遊戲
+                </button>
+                <button data-cat="動作冒險" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700">
+                    動作冒險
+                </button>
+                <button data-cat="角色扮演 RPG" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700">
+                    角色扮演 RPG
+                </button>
+                <button data-cat="射擊競技" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700">
+                    射擊競技
+                </button>
+                <button data-cat="獨立小品" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700">
+                    獨立小品
+                </button>
+                <button data-cat="我的最愛" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center gap-1.5">
+                    <span class="text-rose-400">♥</span> 我的最愛
+                </button>
+            </div>
+
+            <!-- 即時搜尋框 -->
+            <div class="relative w-full md:w-72 shrink-0">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input id="searchInput" type="text" placeholder="搜尋遊戲名稱或標籤..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950/90 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+            </div>
+        </section>
+
+        <!-- 遊戲庫標題與計數 -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 rounded-full theme-bg"></span>
+                    <h3 class="text-lg sm:text-xl font-black text-white tracking-wide">我的遊戲收藏庫</h3>
+                    <span id="gameCountBadge" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-xs font-cyber font-bold theme-text border border-white/10">8</span>
+                </div>
+                <span class="text-xs text-slate-400 hidden sm:inline">點擊卡片檢視詳細戰績與系統資訊</span>
+            </div>
+
+            <!-- 卡片式遊戲庫網格 -->
+            <div id="gameGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- 遊戲卡片由 JavaScript 動態生成 -->
+            </div>
+
+            <!-- 無搜尋結果提示 -->
+            <div id="emptyState" class="hidden py-16 text-center bg-slate-900/40 rounded-3xl border border-dashed border-white/10">
+                <div class="text-4xl mb-3">🎮</div>
+                <h4 class="text-lg font-bold text-slate-200">找不到符合條件的遊戲</h4>
+                <p class="text-sm text-slate-400 mt-1">請嘗試切換其他分類標籤，或點擊右上角「+ 新增遊戲」擴充你的遊戲庫！</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾資訊 -->
+    <footer class="border-t border-white/10 bg-slate-950/80 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full theme-bg"></span>
+                <span>NEXUS GAMING CONSOLE UI • 支援本地端自動存檔</span>
+            </div>
+            <button onclick="resetAllData()" class="text-slate-500 hover:text-rose-400 underline transition cursor-pointer">
+                重置預設遊戲庫資料
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS 與覆蓋層 ==================== -->
+
+    <!-- 1. 修改玩家名稱 Modal -->
+    <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border theme-border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 animate-fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-black text-white">自訂玩家稱號</h3>
+                <button onclick="closeModal('nameModal')" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+            <p class="text-sm text-slate-400">請輸入你的玩家代號或暱稱，系統將自動儲存至你的瀏覽器。</p>
+            <input id="playerNameInput" type="text" maxlength="20" placeholder="例如：夜之城傳奇 / Alex" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/15 text-white font-bold focus:outline-none focus:border-cyan-400">
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeModal('nameModal')" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-sm font-bold cursor-pointer">取消</button>
+                <button onclick="savePlayerName()" class="px-6 py-2.5 rounded-xl theme-bg text-slate-950 font-black text-sm cursor-pointer">儲存設定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 新增自訂遊戲 Modal -->
+    <div id="addGameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border theme-border rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-black text-white flex items-center gap-2">
+                    <span class="theme-text">+</span> 新增收藏遊戲
+                </h3>
+                <button onclick="closeModal('addGameModal')" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+
+            <form id="addGameForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">遊戲名稱 *</label>
+                    <input id="newGameTitle" type="text" required maxlength="30" placeholder="例如：艾爾登法環：黃金樹幽影" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">遊戲類型 *</label>
+                        <select id="newGameGenre" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400">
+                            <option value="動作冒險">動作冒險</option>
+                            <option value="角色扮演 RPG">角色扮演 RPG</option>
+                            <option value="射擊競技">射擊競技</option>
+                            <option value="獨立小品">獨立小品</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">已遊玩時數 (小時)</label>
+                        <input id="newGameHours" type="number" step="0.5" min="0" max="9999" value="12.5" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm font-cyber focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">卡片主視覺主題色</label>
+                    <div class="grid grid-cols-4 gap-3" id="colorPresetGroup">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="cardTheme" value="cyber" class="sr-only peer" checked>
+                            <div class="h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 peer-checked:ring-2 peer-checked:ring-white flex items-center justify-center text-xs font-bold text-white shadow">賽博藍</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="cardTheme" value="crimson" class="sr-only peer">
+                            <div class="h-10 rounded-xl bg-gradient-to-r from-rose-500 to-orange-600 peer-checked:ring-2 peer-checked:ring-white flex items-center justify-center text-xs font-bold text-white shadow">熾焰紅</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="cardTheme" value="emerald" class="sr-only peer">
+                            <div class="h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 peer-checked:ring-2 peer-checked:ring-white flex items-center justify-center text-xs font-bold text-white shadow">幽能綠</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="cardTheme" value="violet" class="sr-only peer">
+                            <div class="h-10 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 peer-checked:ring-2 peer-checked:ring-white flex items-center justify-center text-xs font-bold text-white shadow">幻境紫</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">遊戲簡介（選填）</label>
+                    <textarea id="newGameDesc" rows="2" placeholder="輸入這款遊戲的特色或你的遊玩心得..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('addGameModal')" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-sm font-bold cursor-pointer">取消</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl theme-bg text-slate-950 font-black text-sm cursor-pointer">加入遊戲庫</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. 遊戲詳情視窗 (Detail Modal) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-slate-900 border border-white/15 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <!-- 頂部封面圖區 -->
+            <div id="detailBanner" class="relative h-48 sm:h-56 p-6 flex flex-col justify-end overflow-hidden">
+                <div id="detailArtBg" class="absolute inset-0"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                <button onclick="closeModal('detailModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center border border-white/15 transition cursor-pointer z-10">✕</button>
+                <div class="relative z-10">
+                    <span id="detailGenre" class="px-3 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-bold theme-text">動作冒險</span>
+                    <h3 id="detailTitle" class="text-2xl sm:text-3xl font-black text-white mt-2">遊戲名稱</h3>
+                </div>
+            </div>
+
+            <!-- 詳情內容區 -->
+            <div class="p-6 space-y-5">
+                <p id="detailDesc" class="text-slate-300 text-sm leading-relaxed"></p>
+
+                <!-- 數據格 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-950/80 border border-white/10 p-3 rounded-2xl">
+                        <div class="text-[11px] text-slate-400">累計遊玩</div>
+                        <div id="detailHours" class="font-cyber text-base font-bold text-white mt-0.5">0 HR</div>
+                    </div>
+                    <div class="bg-slate-950/80 border border-white/10 p-3 rounded-2xl">
+                        <div class="text-[11px] text-slate-400">成就進度</div>
+                        <div id="detailAch" class="font-cyber text-base font-bold theme-text mt-0.5">0%</div>
+                    </div>
+                    <div class="bg-slate-950/80 border border-white/10 p-3 rounded-2xl">
+                        <div class="text-[11px] text-slate-400">個人最高紀錄</div>
+                        <div id="detailRecord" class="text-xs sm:text-sm font-bold text-amber-400 mt-1">S+ 傳奇評價</div>
+                    </div>
+                    <div class="bg-slate-950/80 border border-white/10 p-3 rounded-2xl">
+                        <div class="text-[11px] text-slate-400">支援規格</div>
+                        <div id="detailSpecs" class="text-xs font-bold text-slate-200 mt-1">光線追蹤 / 手把</div>
+                    </div>
+                </div>
+
+                <!-- 底部操作列 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                    <div class="flex items-center gap-2">
+                        <button id="detailFavBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold flex items-center gap-1.5 border border-white/10 transition cursor-pointer">
+                            <span id="detailFavIcon">♥</span>
+                            <span id="detailFavText">收藏最愛</span>
+                        </button>
+                        <button id="detailSetHeroBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold border border-white/10 transition cursor-pointer">
+                            設為首頁主打
+                        </button>
+                        <button id="detailDeleteBtn" class="hidden px-4 py-2.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 text-sm font-bold border border-rose-500/30 transition cursor-pointer">
+                            刪除遊戲
+                        </button>
+                    </div>
+
+                    <button id="detailLaunchBtn" class="theme-btn-play px-7 py-2.5 rounded-xl text-slate-950 font-black text-sm tracking-wider flex items-center gap-2 cursor-pointer">
+                        <span>▶ 立即啟動</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 啟動遊戲酷炫轉場 Overlay -->
+    <div id="launchOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-slate-950/95 backdrop-blur-2xl p-6 text-center">
+        <div class="max-w-md w-full space-y-6">
+            <!-- 動態音浪視覺 -->
+            <div class="flex items-end justify-center gap-2 h-14">
+                <div class="eq-bar w-2 theme-bg rounded-full"></div>
+                <div class="eq-bar w-2 theme-bg rounded-full"></div>
+                <div class="eq-bar w-2 theme-bg rounded-full"></div>
+                <div class="eq-bar w-2 theme-bg rounded-full"></div>
+                <div class="eq-bar w-2 theme-bg rounded-full"></div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="font-cyber text-xs tracking-[0.3em] theme-text uppercase animate-pulse">INITIALIZING ENGINE...</div>
+                <h2 id="launchingGameTitle" class="text-2xl sm:text-4xl font-black text-white">賽博紀元 2099</h2>
+                <p id="launchingStatusText" class="text-sm text-slate-400">正在載入雲端存檔與著色器快取...</p>
+            </div>
+
+            <!-- 載入進度條 -->
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-white/10">
+                <div id="launchProgressBar" class="h-full theme-bg rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <button onclick="cancelLaunch()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-slate-300 font-bold transition cursor-pointer">
+                取消啟動
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. 輕量級通知 Toast -->
+    <div id="toastMsg" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900/95 border theme-border text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full theme-bg"></span>
+            <span id="toastText" class="text-sm font-bold">系統訊息</span>
+        </div>
+    </div>
+
+    <script>
+        /* ==================== 內建遊戲資料庫與純 SVG 藝術視覺生成器 ==================== */
+        const DEFAULT_GAMES = [
+            {
+                id: 'game-1',
+                title: '賽博紀元 2099',
+                genre: '角色扮演 RPG',
+                hours: 148.5,
+                lastPlayed: '2 小時前',
+                achievement: 86,
+                trophies: '43 / 50',
+                favorite: true,
+                theme: 'cyber',
+                record: '全結局制霸 • 街頭聲望 MAX',
+                specs: '光追極致 • DualSense 自適應',
+                desc: '潛入霓虹閃爍的夜之都，改造神經義體、駭入巨型企業核心，在秩序崩壞的賽博龐克大都會書寫屬於你的傳奇篇章。',
+                isCustom: false
+            },
+            {
+                id: 'game-2',
+                title: '星際邊境：遠征',
+                genre: '射擊競技',
+                hours: 312.0,
+                lastPlayed: '昨天',
+                achievement: 94,
+                trophies: '47 / 50',
+                favorite: true,
+                theme: 'violet',
+                record: '星系排位賽：大師階級 #128',
+                specs: '120FPS 競技模式 • 語音小隊',
+                desc: '駕駛客製化星艦穿梭於未知星雲，與全球玩家展開 64 人規模的零重力軌道空戰與行星資源爭奪戰。',
+                isCustom: false
+            },
+            {
+                id: 'game-3',
+                title: '暗影之刃：重製版',
+                genre: '動作冒險',
+                hours: 89.0,
+                lastPlayed: '3 天前',
+                achievement: 72,
+                trophies: '36 / 50',
+                favorite: false,
+                theme: 'crimson',
+                record: '無傷擊破最終首領「修羅」',
+                specs: '4K 60FPS • 3D 空間音效',
+                desc: '化身戰國時代的孤狼忍者，憑藉精準的刀劍彈反與鉤索忍具，在血月籠罩的古堡中殺出一條復仇之路。',
+                isCustom: false
+            },
+            {
+                id: 'game-4',
+                title: '霓虹極速：地下狂飆',
+                genre: '動作冒險',
+                hours: 64.5,
+                lastPlayed: '5 天前',
+                achievement: 60,
+                trophies: '30 / 50',
+                favorite: true,
+                theme: 'cyber',
+                record: '灣岸高速單圈 01:42.88',
+                specs: '方向盤支援 • HDR 廣色域',
+                desc: '午夜引擎轟鳴！改裝你的雙渦輪超跑，在暴雨傾盆的東京高架橋與山道展開毫無規則的極限甩尾對決。',
+                isCustom: false
+            },
+            {
+                id: 'game-5',
+                title: '像素地牢探險者',
+                genre: '獨立小品',
+                hours: 45.0,
+                lastPlayed: '1 週前',
+                achievement: 100,
+                trophies: '25 / 25',
+                favorite: false,
+                theme: 'emerald',
+                record: '白金全成就 • 迷宮第 100 層通關',
+                specs: 'Steam Deck 認證 • 雲端存檔',
+                desc: '結合 Roguelike 隨機地圖與數百種法術符文組合，每一次深入地底深淵都是截然不同的奇幻冒險。',
+                isCustom: false
+            },
+            {
+                id: 'game-6',
+                title: '幻境傳說：覺醒',
+                genre: '角色扮演 RPG',
+                hours: 210.5,
+                lastPlayed: '2 週前',
+                achievement: 78,
+                trophies: '39 / 50',
+                favorite: true,
+                theme: 'violet',
+                record: '遠古巨龍討伐時間 03:15',
+                specs: '杜比全景聲 • 交響樂原聲帶',
+                desc: '跨越劍與魔法交織的浮空大陸，喚醒沉睡千年的星靈之力，集結夥伴對抗吞噬世界的虛空裂隙。',
+                isCustom: false
+            },
+            {
+                id: 'game-7',
+                title: '零度協議：戰術小隊',
+                genre: '射擊競技',
+                hours: 176.0,
+                lastPlayed: '3 週前',
+                achievement: 68,
+                trophies: '34 / 50',
+                favorite: false,
+                theme: 'emerald',
+                record: '爆頭率 64.2% • 1v5 殘局大師',
+                specs: '低延遲伺服器 • 戰術重播',
+                desc: '講究高度團隊配合的 5v5 室內戰術攻堅射擊，運用無人機偵察、破牆炸藥與精準槍法主宰戰局。',
+                isCustom: false
+            },
+            {
+                id: 'game-8',
+                title: '星露山谷物語：雲端牧場',
+                genre: '獨立小品',
+                hours: 95.0,
+                lastPlayed: '1 個月前',
+                achievement: 82,
+                trophies: '41 / 50',
+                favorite: false,
+                theme: 'crimson',
+                record: '全圖鑑收集 98% • 傳說釣客',
+                specs: '四人合作 • 舒壓原聲帶',
+                desc: '遠離都市喧囂，在四季更迭的山谷中開墾農田、釣魚採礦、與小鎮居民建立深厚羈絆的療癒模擬佳作。',
+                isCustom: false
+            }
+        ];
+
+        /* 根據主題生成獨特的純 CSS/SVG 遊戲封面視覺 */
+        function generateGameArtSVG(theme, title) {
+            const palettes = {
+                cyber: {
+                    bg: 'from-cyan-950 via-blue-900 to-slate-950',
+                    c1: '#00f0ff',
+                    c2: '#3b82f6',
+                    accent: '#38bdf8'
+                },
+                crimson: {
+                    bg: 'from-rose-950 via-red-900 to-slate-950',
+                    c1: '#ff2a5f',
+                    c2: '#f97316',
+                    accent: '#fb7185'
+                },
+                emerald: {
+                    bg: 'from-emerald-950 via-teal-900 to-slate-950',
+                    c1: '#10b981',
+                    c2: '#06b6d4',
+                    accent: '#34d399'
+                },
+                violet: {
+                    bg: 'from-purple-950 via-indigo-900 to-slate-950',
+                    c1: '#d946ef',
+                    c2: '#8b5cf6',
+                    accent: '#e879f9'
+                }
+            };
+
+            const p = palettes[theme] || palettes.cyber;
+            // 利用標題字元產生微調幾何變化，讓每張卡片獨一無二
+            const seed = title.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+            const rot = seed % 360;
+
+            return `
+                <div class="w-full h-full bg-gradient-to-br ${p.bg} relative overflow-hidden flex items-center justify-center">
+                    <svg class="card-art-svg w-full h-full opacity-90" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="grad-${seed}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="${p.c1}" stop-opacity="0.85"/>
+                                <stop offset="100%" stop-color="${p.c2}" stop-opacity="0.2"/>
+                            </linearGradient>
+                            <pattern id="grid-${seed}" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${p.c1}" stroke-width="0.5" stroke-opacity="0.18"/>
+                            </pattern>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#grid-${seed})" />
+                        <!-- 發光幾何核心 -->
+                        <circle cx="200" cy="110" r="78" fill="none" stroke="${p.c1}" stroke-width="1.5" stroke-dasharray="12 6" opacity="0.55" transform="rotate(${rot} 200 110)" />
+                        <circle cx="200" cy="110" r="54" fill="url(#grad-${seed})" opacity="0.45" />
+                        <polygon points="200,45 256,145 144,145" fill="none" stroke="${p.accent}" stroke-width="2.5" opacity="0.85" transform="rotate(${rot % 60 - 30} 200 110)" />
+                        <polygon points="200,175 256,75 144,75" fill="none" stroke="${p.c1}" stroke-width="1.2" opacity="0.45" />
+                        <!-- 科技裝飾線條 -->
+                        <line x1="20" y1="190" x2="130" y2="190" stroke="${p.c1}" stroke-width="2" stroke-opacity="0.6" />
+                        <line x1="270" y1="30" x2="380" y2="30" stroke="${p.accent}" stroke-width="2" stroke-opacity="0.6" />
+                    </svg>
+                </div>
+            `;
+        }
+
+        /* ==================== 應用程式狀態管理 ==================== */
+        let games = [];
+        let activeCategory = '全部遊戲';
+        let searchQuery = '';
+        let heroGameId = 'game-1';
+        let launchTimer = null;
+
+        // 初始化載入 localStorage
+        function initApp() {
+            // 1. 載入玩家名字
+            const savedName = localStorage.getItem('nexus_player_name');
+            if (savedName && savedName.trim() !== '') {
+                document.getElementById('playerNameDisplay').textContent = savedName;
+            }
+
+            // 2. 載入主題色彩
+            const savedTheme = localStorage.getItem('nexus_ui_theme') || 'blue';
+            setTheme(savedTheme, false);
+
+            // 3. 載入遊戲資料
+            const savedGames = localStorage.getItem('nexus_games_library');
+            if (savedGames) {
+                try {
+                    games = JSON.parse(savedGames);
+                } catch (e) {
+                    games = [...DEFAULT_GAMES];
+                }
+            } else {
+                games = [...DEFAULT_GAMES];
+                saveGamesToStorage();
+            }
+
+            // 4. 載入主打遊戲 ID
+            const savedHero = localStorage.getItem('nexus_hero_id');
+            if (savedHero && games.some(g => g.id === savedHero)) {
+                heroGameId = savedHero;
+            } else if (games.length > 0) {
+                heroGameId = games[0].id;
+            }
+
+            // 啟動即時時鐘
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // 綁定事件監聽
+            bindEvents();
+
+            // 渲染畫面
+            renderHeroBanner();
+            renderGameGrid();
+        }
+
+        function saveGamesToStorage() {
+            localStorage.setItem('nexus_games_library', JSON.stringify(games));
+        }
+
+        /* ==================== HUD 時鐘與主題切換 ==================== */
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('hudClock').textContent = `${h}:${m}:${s}`;
+        }
+
+        function setTheme(themeName, showNotice = true) {
+            document.body.setAttribute('data-theme', themeName);
+            localStorage.setItem('nexus_ui_theme', themeName);
+
+            // 更新按鈕選中狀態
+            document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                if (btn.getAttribute('data-theme-btn') === themeName) {
+                    btn.classList.add('ring-2', 'ring-white', 'scale-105');
+                    btn.classList.remove('opacity-60');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-white', 'scale-105');
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // 重新渲染分類按鈕激活色
+            updateCategoryButtonsUI();
+
+            if (showNotice) {
+                const names = { blue: '深色霓虹藍', purple: '賽博幻紫', red: '暗黑熾紅' };
+                showToast(`已切換光效主題：${names[themeName]}`);
+            }
+        }
+
+        /* ==================== 主打橫幅 (Hero Banner) 渲染 ==================== */
+        function renderHeroBanner() {
+            const hero = games.find(g => g.id === heroGameId) || games[0];
+            if (!hero) return;
+
+            document.getElementById('heroGenre').textContent = hero.genre;
+            document.getElementById('heroTitle').textContent = hero.title;
+            document.getElementById('heroDesc').textContent = hero.desc;
+            document.getElementById('heroHours').innerHTML = `${hero.hours} <span class="text-xs font-normal text-slate-400">HR</span>`;
+            document.getElementById('heroAchievementText').textContent = `${hero.achievement}%`;
+            document.getElementById('heroLastPlayed').textContent = hero.lastPlayed;
+            document.getElementById('heroTrophyCount').textContent = `${hero.trophies} 達成`;
+            document.getElementById('heroProgressBar').style.width = `${hero.achievement}%`;
+
+            // 背景與右側徽章視覺
+            document.getElementById('heroBgVisual').innerHTML = generateGameArtSVG(hero.theme, hero.title);
+            document.getElementById('heroArtBadge').innerHTML = `
+                <div class="w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-inner">
+                    ${generateGameArtSVG(hero.theme, hero.title)}
+                </div>
+            `;
+
+            // 綁定 Hero 按鈕
+            document.getElementById('heroPlayBtn').onclick = () => launchGame(hero);
+            document.getElementById('heroDetailBtn').onclick = () => openDetailModal(hero.id);
+        }
+
+        /* ==================== 遊戲卡片庫網格渲染 ==================== */
+        function renderGameGrid() {
+            const grid = document.getElementById('gameGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = games.filter(game => {
+                const matchCat =
+                    activeCategory === '全部遊戲' ? true :
+                    activeCategory === '我的最愛' ? game.favorite :
+                    game.genre === activeCategory;
+
+                const q = searchQuery.trim().toLowerCase();
+                const matchSearch = !q ||
+                    game.title.toLowerCase().includes(q) ||
+                    game.genre.toLowerCase().includes(q) ||
+                    game.desc.toLowerCase().includes(q);
+
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('gameCountBadge').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(game => `
+                <article onclick="openDetailModal('${game.id}')" class="game-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group relative">
+                    <!-- 卡片封面圖區 -->
+                    <div class="relative h-44 overflow-hidden">
+                        ${generateGameArtSVG(game.theme, game.title)}
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/30"></div>
+
+                        <!-- 左上角類型標籤 -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-md border border-white/10 text-[11px] font-bold text-slate-200">
+                            ${game.genre}
+                        </span>
+
+                        <!-- 右上角收藏愛心按鈕 -->
+                        <button onclick="event.stopPropagation(); toggleFavorite('${game.id}')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md border border-white/15 flex items-center justify-center transition cursor-pointer" title="${game.favorite ? '取消最愛' : '加入最愛'}">
+                            <span class="text-base ${game.favorite ? 'text-rose-500 scale-110' : 'text-slate-400 hover:text-rose-400'} transition">♥</span>
+                        </button>
+
+                        <!-- 左下角最後遊玩時間 -->
+                        <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-slate-300">
+                            <span class="flex items-center gap-1 bg-black/60 px-2 py-0.5 rounded-md">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                ${game.lastPlayed}
+                            </span>
+                            ${game.isCustom ? '<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold">自訂</span>' : ''}
+                        </div>
+                    </div>
+
+                    <!-- 卡片資訊主體 -->
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:theme-text transition line-clamp-1">
+                                ${escapeHTML(game.title)}
+                            </h4>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                                ${escapeHTML(game.desc)}
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 pt-2 border-t border-white/10">
+                            <!-- 遊玩時數與成就率 -->
+                            <div class="flex items-center justify-between text-xs">
+                                <div>
+                                    <span class="text-slate-400">遊玩時數：</span>
+                                    <span class="font-cyber font-bold text-white">${game.hours}h</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400">成就：</span>
+                                    <span class="font-cyber font-bold theme-text">${game.achievement}%</span>
+                                </div>
+                            </div>
+
+                            <!-- 成就進度條 -->
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full theme-bg rounded-full" style="width: ${game.achievement}%;"></div>
+                            </div>
+
+                            <!-- 啟動按鈕 -->
+                            <button onclick="event.stopPropagation(); launchGameById('${game.id}')" class="w-full py-2.5 rounded-xl bg-slate-800/90 group-hover:theme-bg text-slate-200 group-hover:text-slate-950 font-black text-xs tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <span>啟動遊戲</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* ==================== 互動功能：收藏、詳情、新增、啟動 ==================== */
+        function toggleFavorite(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+            game.favorite = !game.favorite;
+            saveGamesToStorage();
+            renderGameGrid();
+            showToast(game.favorite ? `已將《${game.title}》加入我的最愛` : `已從我的最愛移除《${game.title}》`);
+        }
+
+        function openDetailModal(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+
+            document.getElementById('detailArtBg').innerHTML = generateGameArtSVG(game.theme, game.title);
+            document.getElementById('detailGenre').textContent = game.genre;
+            document.getElementById('detailTitle').textContent = game.title;
+            document.getElementById('detailDesc').textContent = game.desc;
+            document.getElementById('detailHours').textContent = `${game.hours} HR`;
+            document.getElementById('detailAch').textContent = `${game.achievement}%`;
+            document.getElementById('detailRecord').textContent = game.record || '個人最佳紀錄已同步';
+            document.getElementById('detailSpecs').textContent = game.specs || 'HDR • 手把支援';
+
+            // 最愛按鈕狀態
+            const favIcon = document.getElementById('detailFavIcon');
+            const favText = document.getElementById('detailFavText');
+            favIcon.className = game.favorite ? 'text-rose-500' : 'text-slate-400';
+            favText.textContent = game.favorite ? '已收藏' : '加入最愛';
+
+            document.getElementById('detailFavBtn').onclick = () => {
+                toggleFavorite(game.id);
+                openDetailModal(game.id); // 刷新 Modal 狀態
+            };
+
+            // 設為首頁主打按鈕
+            document.getElementById('detailSetHeroBtn').onclick = () => {
+                heroGameId = game.id;
+                localStorage.setItem('nexus_hero_id', heroGameId);
+                renderHeroBanner();
+                closeModal('detailModal');
+                showToast(`已將《${game.title}》設為本週精選主打！`);
+            };
+
+            // 刪除自訂遊戲按鈕
+            const delBtn = document.getElementById('detailDeleteBtn');
+            if (game.isCustom) {
+                delBtn.classList.remove('hidden');
+                delBtn.onclick = () => {
+                    games = games.filter(g => g.id !== game.id);
+                    if (heroGameId === game.id && games.length > 0) {
+                        heroGameId = games[0].id;
+                        renderHeroBanner();
+                    }
+                    saveGamesToStorage();
+                    renderGameGrid();
+                    closeModal('detailModal');
+                    showToast(`已移除自訂遊戲《${game.title}》`);
+                };
+            } else {
+                delBtn.classList.add('hidden');
+            }
+
+            // 啟動按鈕
+            document.getElementById('detailLaunchBtn').onclick = () => {
+                closeModal('detailModal');
+                launchGame(game);
+            };
+
+            openModal('detailModal');
+        }
+
+        function launchGameById(id) {
+            const game = games.find(g => g.id === id);
+            if (game) launchGame(game);
+        }
+
+        /* 模擬啟動遊戲的酷炫轉場與音效視覺 */
+        function launchGame(game) {
+            const overlay = document.getElementById('launchOverlay');
+            const bar = document.getElementById('launchProgressBar');
+            const statusText = document.getElementById('launchingStatusText');
+            document.getElementById('launchingGameTitle').textContent = game.title;
+
+            bar.style.width = '0%';
+            statusText.textContent = '正在連線至主機雲端伺服器...';
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            // 嘗試使用 Web Audio API 合成科技啟動音效
+            playSciFiBootSound();
+
+            let progress = 0;
+            clearInterval(launchTimer);
+            launchTimer = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 12;
+                if (progress >= 100) {
+                    progress = 100;
+                    bar.style.width = '100%';
+                    statusText.textContent = '系統就緒！正在進入遊戲世界...';
+                    clearInterval(launchTimer);
+
+                    // 更新最後遊玩時間與時數
+                    game.lastPlayed = '剛剛遊玩';
+                    game.hours = Number((Number(game.hours) + 0.1).toFixed(1));
+                    saveGamesToStorage();
+                    renderHeroBanner();
+                    renderGameGrid();
+
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        overlay.classList.remove('flex');
+                        showToast(`《${game.title}》已成功啟動！祝你遊玩愉快 🎮`);
+                    }, 800);
+                } else {
+                    bar.style.width = `${progress}%`;
+                    if (progress > 65) {
+                        statusText.textContent = '載入高畫質材質與手把震動回饋...';
+                    } else if (progress > 30) {
+                        statusText.textContent = '同步本地與雲端成就獎盃資料...';
+                    }
+                }
+            }, 260);
+        }
+
+        function cancelLaunch() {
+            clearInterval(launchTimer);
+            const overlay = document.getElementById('launchOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            showToast('已中止啟動程序');
+        }
+
+        /* 純 Web Audio API 合成科技感啟動音效（免外部音檔） */
+        function playSciFiBootSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.35);
+
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.4);
+            } catch (e) {
+                // 忽略瀏覽器自動播放限制錯誤
+            }
+        }
+
+        /* ==================== Modal 與表單操作 ==================== */
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function openAddModal() {
+            document.getElementById('addGameForm').reset();
+            openModal('addGameModal');
+        }
+
+        function savePlayerName() {
+            const input = document.getElementById('playerNameInput').value.trim();
+            const finalName = input || '（填入你的名字）';
+            document.getElementById('playerNameDisplay').textContent = finalName;
+            localStorage.setItem('nexus_player_name', finalName);
+            closeModal('nameModal');
+            showToast(`歡迎回來，${finalName}！`);
+        }
+
+        function updateCategoryButtonsUI() {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const cat = btn.getAttribute('data-cat');
+                if (cat === activeCategory) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer theme-bg text-slate-950 shadow-md';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center gap-1.5';
+                }
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastMsg');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function resetAllData() {
+            localStorage.removeItem('nexus_games_library');
+            localStorage.removeItem('nexus_hero_id');
+            games = [...DEFAULT_GAMES];
+            heroGameId = games[0].id;
+            saveGamesToStorage();
+            renderHeroBanner();
+            renderGameGrid();
+            showToast('已恢復為預設精選遊戲庫！');
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        /* ==================== 事件監聽綁定 ==================== */
+        function bindEvents() {
+            // 修改玩家名稱觸發
+            const openNameEditor = () => {
+                const current = document.getElementById('playerNameDisplay').textContent;
+                document.getElementById('playerNameInput').value = current === '（填入你的名字）' ? '' : current;
+                openModal('nameModal');
+                setTimeout(() => document.getElementById('playerNameInput').focus(), 100);
+            };
+            document.getElementById('editNameBtn').addEventListener('click', openNameEditor);
+            document.getElementById('playerNameDisplay').addEventListener('click', openNameEditor);
+
+            // Enter 鍵儲存名字
+            document.getElementById('playerNameInput').addEventListener('keydown', e => {
+                if (e.key === 'Enter') savePlayerName();
+            });
+
+            // 分類標籤點擊
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-cat');
+                    updateCategoryButtonsUI();
+                    renderGameGrid();
+                });
+            });
+
+            // 即時搜尋輸入
+            document.getElementById('searchInput').addEventListener('input', e => {
+                searchQuery = e.target.value;
+                renderGameGrid();
+            });
+
+            // 新增自訂遊戲表單送出
+            document.getElementById('addGameForm').addEventListener('submit', e => {
+                e.preventDefault();
+                const title = document.getElementById('newGameTitle').value.trim();
+                const genre = document.getElementById('newGameGenre').value;
+                const hours = parseFloat(document.getElementById('newGameHours').value) || 0;
+                const theme = document.querySelector('input[name="cardTheme"]:checked').value;
+                const desc = document.getElementById('newGameDesc').value.trim() || `玩家自訂收錄的${genre}大作，隨時準備開啟全新冒險征途。`;
+
+                if (!title) return;
+
+                const randomAch = Math.min(100, Math.max(10, Math.round((hours / 100) * 80) + 15));
+                const newGame = {
+                    id: 'custom-' + Date.now(),
+                    title,
+                    genre,
+                    hours,
+                    lastPlayed: '剛剛新增',
+                    achievement: randomAch,
+                    trophies: `${Math.round(randomAch / 2)} / 50`,
+                    favorite: true,
+                    theme,
+                    record: '自訂收藏紀錄',
+                    specs: '雲端同步 • 自訂標籤',
+                    desc,
+                    isCustom: true
+                };
+
+                games.unshift(newGame);
+                saveGamesToStorage();
+                renderGameGrid();
+                closeModal('addGameModal');
+                showToast(`已成功將《${title}》加入遊戲庫！`);
+            });
+
+            // 點擊 Modal 背景關閉
+            ['nameModal', 'addGameModal', 'detailModal'].forEach(modalId => {
+                document.getElementById(modalId).addEventListener('click', e => {
+                    if (e.target.id === modalId) closeModal(modalId);
+                });
+            });
+        }
+
+        // 啟動應用程式
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
