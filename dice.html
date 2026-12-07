@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☀️ 邱育的暑假最難忘回憶錄</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 台灣繁體中文字型 (思源黑體 + 圓體風格) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           全域自訂樣式與夏日主題變數
+           ========================================== */
+        :root {
+            --bg-cream: #FFFDF7;
+            --sun-orange: #FF8A4C;
+            --sky-blue: #38BDF8;
+            --meadow-green: #34D399;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-cream);
+            color: #334155;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(#FF8A4C18 1.5px, transparent 1.5px),
+                radial-gradient(#38BDF818 1.5px, #FFFDF7 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        .font-handwriting {
+            font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+        }
+
+        /* 飄浮夏日元素動畫 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-6deg); }
+        }
+        .animate-float-1 { animation: floatSlow 5s ease-in-out infinite; }
+        .animate-float-2 { animation: floatReverse 6s ease-in-out infinite; }
+        .animate-float-3 { animation: floatSlow 7s ease-in-out infinite 1s; }
+
+        /* 拍立得卡片設計 */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 14px 14px 22px 14px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(255, 138, 76, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+            border: 1px solid #F1F5F9;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+            box-shadow: 0 20px 35px -8px rgba(56, 189, 248, 0.25), 0 8px 16px -4px rgba(255, 138, 76, 0.18);
+            z-index: 10;
+        }
+
+        /* 紙膠帶裝飾 */
+        .washi-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 84px;
+            height: 22px;
+            background: rgba(255, 138, 76, 0.35);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255,255,255,0.6);
+            border-right: 2px dashed rgba(255,255,255,0.6);
+            z-index: 5;
+        }
+
+        /* 愛心噴發粒子動畫 */
+        @keyframes heartBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+            }
+        }
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.5rem;
+            animation: heartBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDBA74;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF8A4C;
+        }
+
+        /* 明信片郵戳線條 */
+        .postcard-border {
+            background: repeating-linear-gradient(
+                45deg,
+                #FF8A4C,
+                #FF8A4C 12px,
+                #FFFDF7 12px,
+                #FFFDF7 24px,
+                #38BDF8 24px,
+                #38BDF8 36px,
+                #FFFDF7 36px,
+                #FFFDF7 48px
+            );
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-orange-200 selection:text-orange-900">
+
+    <!-- ==========================================
+         頂部動態夏日標題橫幅 (Hero Banner)
+         ========================================== -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-amber-100 via-orange-50 to-sky-100 border-b-2 border-orange-200/70 pt-8 pb-12 px-4 sm:px-8">
+        <!-- 飄浮的夏日裝飾小圖示 -->
+        <div class="absolute top-6 left-6 sm:left-16 text-4xl sm:text-5xl animate-float-1 select-none pointer-events-none opacity-85">☀️</div>
+        <div class="absolute bottom-6 left-10 sm:left-28 text-3xl sm:text-4xl animate-float-2 select-none pointer-events-none opacity-80">🌊</div>
+        <div class="absolute top-8 right-8 sm:right-20 text-3xl sm:text-4xl animate-float-3 select-none pointer-events-none opacity-85">🍦</div>
+        <div class="absolute bottom-8 right-12 sm:right-32 text-3xl sm:text-4xl animate-float-1 select-none pointer-events-none opacity-80">📸</div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <!-- 頂部功能列：音效開關與明信片按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-orange-200 text-orange-600 text-xs sm:text-sm font-bold shadow-sm">
+                    <span>🌴</span> 2026 專屬夏日紀念冊
+                </span>
+
+                <div class="flex items-center gap-2.5">
+                    <!-- Web Audio 夏日風鈴氛圍音效開關 -->
+                    <button 
+                        id="audio-toggle-btn"
+                        onclick="toggleSummerAudio()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white border border-sky-200 text-sky-700 text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+                        title="開啟或關閉夏日風鈴氛圍音效"
+                    >
+                        <span id="audio-icon">🔇</span>
+                        <span id="audio-label">夏日風鈴音效：關</span>
+                    </button>
+
+                    <!-- 生成專屬暑假明信片按鈕 -->
+                    <button 
+                        onclick="openPostcardModal()"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95"
+                    >
+                        <span>💌</span>
+                        <span>生成專屬明信片</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 主標題區 -->
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="font-handwriting text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-3 drop-shadow-sm">
+                    ☀️ <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-sky-500">邱育的暑假最難忘回憶錄</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-lg font-medium leading-relaxed mb-6">
+                    把海風的味道、夕陽的溫度與和好友大笑的瞬間，通通收藏進這本會發光的拍立得相簿裡 ✨
+                </p>
+
+                <!-- 暑假回憶總結儀表板 (Summer Stats) -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto bg-white/85 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-orange-200/80 shadow-md">
+                    <div class="flex flex-col items-center">
+                        <span class="text-xs text-slate-500 font-medium mb-0.5">總回憶數</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="stat-total-memories" class="font-handwriting text-2xl sm:text-3xl font-black text-orange-500">4</span>
+                            <span class="text-xs text-slate-400 font-bold">則</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center border-x border-slate-200">
+                        <span class="text-xs text-slate-500 font-medium mb-0.5">去過的地點</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="stat-total-places" class="font-handwriting text-2xl sm:text-3xl font-black text-sky-500">4</span>
+                            <span class="text-xs text-slate-400 font-bold">處</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <span class="text-xs text-slate-500 font-medium mb-0.5">獲得愛心數</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="stat-total-likes" class="font-handwriting text-2xl sm:text-3xl font-black text-rose-500">0</span>
+                            <span class="text-xs text-slate-400 font-bold">❤️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         主內容區：控制列 + 拍立得回憶牆
+         ========================================== -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 flex-1">
+        
+        <!-- 篩選、搜尋與新增回憶工具列 -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-orange-100 mb-8 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- 分類標籤篩選 -->
+                <div class="flex flex-wrap items-center gap-2" id="category-filters">
+                    <button onclick="setFilterCategory('全部回憶')" data-cat="全部回憶" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-orange-500 text-white shadow-sm transition-all">
+                        🌈 全部回憶
+                    </button>
+                    <button onclick="setFilterCategory('海邊戲水')" data-cat="海邊戲水" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-700 transition-all">
+                        🏖️ 海邊戲水
+                    </button>
+                    <button onclick="setFilterCategory('美食探索')" data-cat="美食探索" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-700 transition-all">
+                        🍧 美食探索
+                    </button>
+                    <button onclick="setFilterCategory('好友出遊')" data-cat="好友出遊" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700 transition-all">
+                        ⛺ 好友出遊
+                    </button>
+                    <button onclick="setFilterCategory('自我成長')" data-cat="自我成長" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-700 transition-all">
+                        ✨ 自我成長
+                    </button>
+                </div>
+
+                <!-- 搜尋框與新增按鈕 -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-56">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            oninput="handleSearch(this.value)"
+                            placeholder="搜尋標題、地點或故事..."
+                            class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none transition-all"
+                        >
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                    </div>
+
+                    <button 
+                        onclick="openCreatorModal()"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-95 whitespace-nowrap"
+                    >
+                        <span>＋</span>
+                        <span>記錄新回憶</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 檢視模式切換 & 重設按鈕 -->
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-500">
+                <div class="flex items-center gap-2">
+                    <span>檢視方式：</span>
+                    <button id="view-grid-btn" onclick="setViewMode('grid')" class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 font-bold transition-colors">
+                        🖼️ 拍立得相片牆
+                    </button>
+                    <button id="view-timeline-btn" onclick="setViewMode('timeline')" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-slate-600 font-medium transition-colors">
+                        ⏳ 夏日時光軸
+                    </button>
+                </div>
+
+                <button onclick="confirmResetDefaults()" class="text-slate-400 hover:text-rose-500 underline transition-colors">
+                    重設為預設範例
+                </button>
+            </div>
+        </section>
+
+        <!-- 回憶卡片展示區 (拍立得牆 / 時間軸) -->
+        <section id="memories-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-7">
+            <!-- 卡片由 JavaScript 動態渲染 -->
+        </section>
+
+        <!-- 查無資料時的空狀態提示 -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white/70 rounded-3xl border-2 border-dashed border-orange-200">
+            <div class="text-5xl mb-3">🐚</div>
+            <h3 class="font-handwriting text-xl font-bold text-slate-700 mb-1">找不到符合條件的暑假回憶</h3>
+            <p class="text-sm text-slate-500 mb-5">試試看切換其他分類標籤，或是現在就寫下一篇全新的夏日故事吧！</p>
+            <button onclick="openCreatorModal()" class="px-5 py-2.5 rounded-xl bg-orange-500 text-white font-bold text-sm shadow hover:bg-orange-600 transition-colors">
+                ＋ 立即新增回憶
+            </button>
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white/80 border-t border-orange-100 py-6 px-4 text-center text-xs sm:text-sm text-slate-500 mt-12">
+        <p class="font-handwriting font-bold text-slate-600 mb-1">☀️ 邱育的暑假最難忘回憶錄 • 珍藏每一個閃閃發光的日子</p>
+        <p class="text-xs text-slate-400">所有新增與編輯的回憶皆會自動保存在您的瀏覽器中</p>
+    </footer>
+
+    <!-- ==========================================
+         燈箱 1：回憶詳情檢視與即時編輯 Modal
+         ========================================== -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border-2 border-orange-200 overflow-hidden my-auto transform transition-all">
+            <!-- 頂部封面視覺區 -->
+            <div id="detail-cover-container" class="relative h-56 sm:h-64 w-full bg-sky-100 overflow-hidden">
+                <!-- 動態插入插畫或上傳的照片 -->
+            </div>
+
+            <!-- 內容與編輯表單 -->
+            <div class="p-6 sm:p-8">
+                <!-- 檢視模式區塊 -->
+                <div id="detail-view-mode">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="detail-category-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">
+                                🏖️ 海邊戲水
+                            </span>
+                            <span id="detail-date" class="text-xs sm:text-sm text-slate-500 font-medium">
+                                📅 2026-07-15
+                            </span>
+                        </div>
+                        <span id="detail-mood" class="text-sm font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                            😍 超級開心 ★★★★★
+                        </span>
+                    </div>
+
+                    <h2 id="detail-title" class="font-handwriting text-2xl sm:text-3xl font-black text-slate-800 mb-2">
+                        回憶標題
+                    </h2>
+
+                    <div class="flex items-center gap-1.5 text-sm text-orange-600 font-bold mb-4">
+                        <span>📍</span>
+                        <span id="detail-location">地點名稱</span>
+                    </div>
+
+                    <div class="bg-amber-50/60 border border-amber-100 rounded-2xl p-4 sm:p-5 text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-6" id="detail-story">
+                        回憶故事內容...
+                    </div>
+
+                    <!-- 底部互動按鈕列 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                        <button 
+                            id="detail-like-btn"
+                            onclick="likeCurrentMemory(event)"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-bold text-sm transition-all active:scale-95"
+                        >
+                            <span class="text-lg">❤️</span>
+                            <span>給這段回憶按讚</span>
+                            <span id="detail-likes-count" class="bg-rose-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <button 
+                                onclick="switchDetailToEdit()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 font-bold text-sm transition-colors"
+                            >
+                                ✏️ 編輯回憶
+                            </button>
+                            <button 
+                                onclick="deleteCurrentMemory()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 font-bold text-sm transition-colors"
+                            >
+                                🗑️ 刪除
+                            </button>
+                            <button 
+                                onclick="closeDetailModal()"
+                                class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition-colors"
+                            >
+                                關閉
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 編輯模式區塊 -->
+                <div id="detail-edit-mode" class="hidden space-y-4">
+                    <h3 class="font-handwriting text-xl font-black text-orange-600 mb-2">✏️ 修改這段暑假回憶</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">回憶標題</label>
+                            <input type="text" id="edit-title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">日期</label>
+                            <input type="date" id="edit-date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-400 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">地點</label>
+                            <input type="text" id="edit-location" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">分類標籤</label>
+                            <select id="edit-category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-400 outline-none text-sm bg-white">
+                                <option value="海邊戲水">🏖️ 海邊戲水</option>
+                                <option value="美食探索">🍧 美食探索</option>
+                                <option value="好友出遊">⛺ 好友出遊</option>
+                                <option value="自我成長">✨ 自我成長</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">難忘的故事內容</label>
+                        <textarea id="edit-story" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-400 outline-none text-sm leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button onclick="cancelDetailEdit()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm">取消</button>
+                        <button onclick="saveDetailEdit()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow">💾 儲存修改</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         燈箱 2：新增我的暑假回憶表單 Modal
+         ========================================== -->
+    <div id="creator-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border-2 border-orange-300 p-6 sm:p-8 my-auto">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="font-handwriting text-2xl font-black text-slate-800 flex items-center gap-2">
+                    <span>📸</span> 記錄新的暑假回憶
+                </h2>
+                <button onclick="closeCreatorModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+            </div>
+
+            <form id="new-memory-form" onsubmit="handleCreateMemory(event)" class="space-y-4">
+                <!-- 標題 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">回憶標題 <span class="text-rose-500">*</span></label>
+                    <input type="text" id="new-title" required placeholder="例如：小琉球與海龜共游的午後" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none">
+                </div>
+
+                <!-- 日期與地點 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">日期 <span class="text-rose-500">*</span></label>
+                        <input type="date" id="new-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">地點 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="new-location" required placeholder="例如：屏東小琉球花瓶岩" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none">
+                    </div>
+                </div>
+
+                <!-- 分類標籤與心情指數 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">回憶分類</label>
+                        <select id="new-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none">
+                            <option value="海邊戲水">🏖️ 海邊戲水</option>
+                            <option value="美食探索">🍧 美食探索</option>
+                            <option value="好友出遊">⛺ 好友出遊</option>
+                            <option value="自我成長">✨ 自我成長</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">心情指數</label>
+                        <select id="new-mood" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none">
+                            <option value="😍 超級開心 ★★★★★">😍 超級開心 ★★★★★</option>
+                            <option value="🤩 興奮難忘 ★★★★★">🤩 興奮難忘 ★★★★★</option>
+                            <option value="😌 療癒放鬆 ★★★★☆">😌 療癒放鬆 ★★★★☆</option>
+                            <option value="😋 滿足幸福 ★★★★★">😋 滿足幸福 ★★★★★</option>
+                            <option value="💪 充滿成就 ★★★★★">💪 充滿成就 ★★★★★</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 封面選擇：夏日插畫或自行上傳本機照片 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">選擇拍立得封面（插畫或上傳照片）</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="coverType" value="beach" checked onchange="toggleCustomPhotoInput(false)" class="peer sr-only">
+                            <div class="p-2 rounded-xl border-2 border-slate-200 peer-checked:border-orange-500 peer-checked:bg-orange-50 text-center text-xs font-bold transition-all">
+                                🌅 海邊夕陽
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="coverType" value="camp" onchange="toggleCustomPhotoInput(false)" class="peer sr-only">
+                            <div class="p-2 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center text-xs font-bold transition-all">
+                                ⛺ 山林露營
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="coverType" value="nightmarket" onchange="toggleCustomPhotoInput(false)" class="peer sr-only">
+                            <div class="p-2 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 text-center text-xs font-bold transition-all">
+                                🏮 夜市美食
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="coverType" value="park" onchange="toggleCustomPhotoInput(false)" class="peer sr-only">
+                            <div class="p-2 rounded-xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50 text-center text-xs font-bold transition-all">
+                                🎡 遊樂園
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- 上傳本機照片選項 -->
+                    <div class="flex items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-dashed border-slate-300">
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-orange-400 text-xs font-bold text-slate-700 shadow-sm">
+                            <span>📁 上傳本機照片</span>
+                            <input type="file" id="photo-upload-input" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+                        </label>
+                        <span id="upload-filename" class="text-xs text-slate-400 truncate">未選擇檔案（將使用上方選取的夏日插畫）</span>
+                    </div>
+                    <!-- 照片預覽 -->
+                    <div id="upload-preview-box" class="hidden mt-2 relative h-32 rounded-xl overflow-hidden border border-slate-200">
+                        <img id="upload-preview-img" src="" alt="照片預覽" class="w-full h-full object-cover">
+                        <button type="button" onclick="clearUploadedPhoto()" class="absolute top-2 right-2 bg-slate-900/70 text-white text-xs px-2 py-1 rounded-lg">移除照片</button>
+                    </div>
+                </div>
+
+                <!-- 故事內容 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">難忘的故事內容 <span class="text-rose-500">*</span></label>
+                    <textarea id="new-story" required rows="3" placeholder="寫下那天發生的趣事、天氣或心情..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-orange-400 focus:bg-white text-sm outline-none leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeCreatorModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">取消</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md">✨ 貼上拍立得牆</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         燈箱 3：專屬暑假明信片生成預覽 Modal
+         ========================================== -->
+    <div id="postcard-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-2xl my-auto">
+            <!-- 明信片本體 -->
+            <div class="postcard-border p-2.5 sm:p-3.5 rounded-3xl shadow-2xl">
+                <div class="bg-[#FFFDF7] rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                    <!-- 郵票與郵戳裝飾 -->
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-xs font-bold tracking-widest text-orange-500 uppercase">SUMMER POSTCARD • 2026</span>
+                            <h2 class="font-handwriting text-2xl sm:text-3xl font-black text-slate-800 mt-1">
+                                來自邱育的夏日明信片 ☀️
+                            </h2>
+                        </div>
+
+                        <!-- 郵票圖示 -->
+                        <div class="w-16 h-20 sm:w-20 sm:h-24 border-2 border-dashed border-sky-400 rounded-lg bg-sky-50 flex flex-col items-center justify-center p-1 rotate-3 shadow-sm shrink-0">
+                            <span class="text-2xl sm:text-3xl">🌴</span>
+                            <span class="text-[10px] font-bold text-sky-600 mt-1">TAIWAN</span>
+                            <span class="text-[9px] text-slate-400">2026 SUMMER</span>
+                        </div>
+                    </div>
+
+                    <!-- 明信片內容區 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center border-y border-orange-200/70 py-6 mb-6">
+                        <!-- 左側精選封面 -->
+                        <div id="postcard-featured-art" class="h-44 rounded-2xl overflow-hidden shadow-md border-4 border-white">
+                            <!-- 動態帶入第一則回憶的插畫或照片 -->
+                        </div>
+
+                        <!-- 右側手寫信感文字 -->
+                        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <p class="font-handwriting font-bold text-base text-orange-600">親愛的未來的我：</p>
+                            <p id="postcard-summary-text">
+                                這個暑假我一共收藏了 4 段閃閃發光的回憶，走訪了 4 個充滿陽光的地方！
+                            </p>
+                            <div id="postcard-places-tags" class="flex flex-wrap gap-1.5 pt-1">
+                                <!-- 動態地點標籤 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 明信片底部簽名 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>📮 寄出地點：台灣 • 盛夏時光</span>
+                        <span class="font-handwriting font-bold text-sm text-slate-700">—— 邱育 敬上 ✨</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部操作按鈕 -->
+            <div class="flex justify-center gap-3 mt-4">
+                <button onclick="copyPostcardText()" class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm shadow-lg transition-all active:scale-95">
+                    📋 複製明信片文字分享
+                </button>
+                <button onclick="closePostcardModal()" class="px-6 py-2.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm shadow-lg transition-all">
+                    關閉預覽
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自訂提示訊息吐司 (Toast) -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-full bg-slate-800 text-white text-sm font-bold shadow-xl border border-slate-700 transition-all">
+        提示訊息
+    </div>
+
+    <script>
+        /* ==========================================
+           1. 預設台灣暑假精選回憶資料
+           ========================================== */
+        const STORAGE_KEY = 'qiuyu_summer_memories_v1';
+
+        const defaultMemories = [
+            {
+                id: 'mem-1',
+                title: '花蓮七星潭看太平洋第一道日出',
+                date: '2026-07-12',
+                location: '花蓮縣新城鄉 • 七星潭海岸',
+                category: '海邊戲水',
+                mood: '🤩 興奮難忘 ★★★★★',
+                coverType: 'sunrise',
+                customImage: null,
+                likes: 18,
+                story: '凌晨四點就和家人摸黑出發，坐在七星潭圓圓的鵝卵石海灘上聽著海浪聲。當金黃色的太陽從太平洋海平面緩緩升起，整片天空染成粉橘色的那一刻，所有的睏意瞬間消失，真的美到讓人屏息！'
+            },
+            {
+                id: 'mem-2',
+                title: '台南花園夜市美食大冒險',
+                date: '2026-07-26',
+                location: '台南市北區 • 花園夜市',
+                category: '美食探索',
+                mood: '😋 滿足幸福 ★★★★★',
+                coverType: 'nightmarket',
+                customImage: null,
+                likes: 24,
+                story: '晚上的台南依然超級熱情！我們從入口一路吃到出口：香酥的二師兄滷味、現炸蚵仔煎、還有消暑的木瓜牛奶。雖然排隊排得滿頭大汗，但跟大家一起分食各種小吃就是暑假最棒的快樂！'
+            },
+            {
+                id: 'mem-3',
+                title: '墾丁南灣衝浪與橘子海夕陽',
+                date: '2026-08-08',
+                location: '屏東縣恆春鎮 • 墾丁南灣',
+                category: '海邊戲水',
+                mood: '😍 超級開心 ★★★★★',
+                coverType: 'beach',
+                customImage: null,
+                likes: 31,
+                story: '人生第一次挑戰站上衝浪板！雖然一開始喝了好幾口鹹鹹的海水，但在教練指導下終於成功乘著浪花滑行了五秒鐘！傍晚大家坐在沙灘上喝著冰涼汽水，看著整片橘子汽水顏色的夕陽慢慢沉入海裡。'
+            },
+            {
+                id: 'mem-4',
+                title: '合歡山暗空公園的夏夜星空露營',
+                date: '2026-08-19',
+                location: '南投縣仁愛鄉 • 合歡山',
+                category: '好友出遊',
+                mood: '😌 療癒放鬆 ★★★★★',
+                coverType: 'camp',
+                customImage: null,
+                likes: 27,
+                story: '逃離平地 35 度的炎熱高溫，和死黨們一起上山搭帳篷。晚上關掉所有營燈後，抬頭竟然看見一整條清晰的銀河橫跨天際，我們還幸運數到了三顆流星，各自許下了新學期的秘密願望！'
+            }
+        ];
+
+        // 應用程式狀態
+        let memories = [];
+        let currentCategory = '全部回憶';
+        let currentSearch = '';
+        let currentViewMode = 'grid'; // 'grid' | 'timeline'
+        let activeMemoryId = null;
+        let uploadedImageDataUrl = null;
+
+        /* ==========================================
+           2. 精美夏日 SVG 插畫生成器
+           ========================================== */
+        function getSummerIllustrationSVG(type) {
+            const illustrations = {
+                // 七星潭日出
+                sunrise: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="skySunrise" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="55%" stop-color="#FDE047"/>
+                                <stop offset="100%" stop-color="#FB923C"/>
+                            </linearGradient>
+                            <linearGradient id="seaSunrise" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0284C7"/>
+                                <stop offset="100%" stop-color="#0369A1"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="150" fill="url(#skySunrise)"/>
+                        <circle cx="200" cy="142" r="46" fill="#FFFBEB" opacity="0.95"/>
+                        <circle cx="200" cy="142" r="60" fill="#FEF08A" opacity="0.35"/>
+                        <!-- 遠山 -->
+                        <path d="M0 145 L75 95 L145 145 Z" fill="#0F766E" opacity="0.65"/>
+                        <path d="M270 145 L340 100 L400 145 Z" fill="#0F766E" opacity="0.65"/>
+                        <!-- 大海 -->
+                        <rect y="142" width="400" height="98" fill="url(#seaSunrise)"/>
+                        <!-- 海面陽光倒影 -->
+                        <ellipse cx="200" cy="160" rx="45" ry="6" fill="#FEF08A" opacity="0.7"/>
+                        <ellipse cx="200" cy="178" rx="30" ry="5" fill="#FEF08A" opacity="0.5"/>
+                        <!-- 海鷗 -->
+                        <path d="M110 65 Q120 55 130 65 Q140 55 150 65" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M250 50 Q258 42 266 50 Q274 42 282 50" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                `,
+                // 海邊夕陽
+                beach: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#F97316"/>
+                                <stop offset="60%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#FEF3C7"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="155" fill="url(#sunsetGrad)"/>
+                        <circle cx="285" cy="115" r="38" fill="#FFF7ED"/>
+                        <!-- 海浪 -->
+                        <rect y="145" width="400" height="50" fill="#0EA5E9"/>
+                        <path d="M0 165 Q50 155 100 165 T200 165 T300 165 T400 165" fill="none" stroke="#E0F2FE" stroke-width="3"/>
+                        <!-- 金黃沙灘 -->
+                        <path d="M0 185 Q180 170 400 190 L400 240 L0 240 Z" fill="#FDE68A"/>
+                        <!-- 椰子樹剪影 -->
+                        <path d="M55 215 Q68 145 52 95" fill="none" stroke="#78350F" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M52 95 Q20 85 10 110" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M52 95 Q85 80 100 105" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M52 95 Q35 65 15 75" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M52 95 Q75 62 95 75" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                `,
+                // 山林星空露營
+                camp: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E1B4B"/>
+                                <stop offset="100%" stop-color="#312E81"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="url(#nightSky)"/>
+                        <!-- 星星與月亮 -->
+                        <circle cx="320" cy="48" r="18" fill="#FEF08A"/>
+                        <circle cx="70" cy="45" r="2.5" fill="#FFFFFF"/>
+                        <circle cx="130" cy="30" r="2" fill="#FDE047"/>
+                        <circle cx="195" cy="55" r="3" fill="#FFFFFF"/>
+                        <circle cx="245" cy="35" r="2" fill="#BAE6FD"/>
+                        <path d="M90 75 L135 55" stroke="#FEF08A" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                        <!-- 山脈 -->
+                        <path d="M0 185 L110 85 L220 185 Z" fill="#1E293B"/>
+                        <path d="M150 185 L280 75 L400 185 Z" fill="#0F172A"/>
+                        <!-- 草地 -->
+                        <rect y="175" width="400" height="65" fill="#065F46"/>
+                        <!-- 溫馨帳篷 -->
+                        <polygon points="150,195 205,125 260,195" fill="#F59E0B"/>
+                        <polygon points="185,195 205,125 225,195" fill="#FEF3C7"/>
+                        <!-- 營火 -->
+                        <circle cx="305" cy="192" r="10" fill="#EF4444"/>
+                        <circle cx="305" cy="188" r="6" fill="#FACC15"/>
+                    </svg>
+                `,
+                // 夜市美食
+                nightmarket: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="marketBg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7C2D12"/>
+                                <stop offset="100%" stop-color="#EA580C"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="url(#marketBg)"/>
+                        <!-- 燈籠串 -->
+                        <path d="M0 35 Q200 65 400 35" fill="none" stroke="#FDE047" stroke-width="2.5"/>
+                        <ellipse cx="75" cy="46" rx="16" ry="20" fill="#EF4444" stroke="#FACC15" stroke-width="2"/>
+                        <ellipse cx="160" cy="54" rx="16" ry="20" fill="#F59E0B" stroke="#FEF08A" stroke-width="2"/>
+                        <ellipse cx="245" cy="54" rx="16" ry="20" fill="#EF4444" stroke="#FACC15" stroke-width="2"/>
+                        <ellipse cx="330" cy="45" rx="16" ry="20" fill="#F59E0B" stroke="#FEF08A" stroke-width="2"/>
+                        <!-- 美食攤位棚子 -->
+                        <rect x="65" y="115" width="270" height="125" rx="8" fill="#FFFBEB"/>
+                        <path d="M55 115 L345 115 L330 88 L70 88 Z" fill="#DC2626"/>
+                        <!-- 珍珠奶茶與美食圖示 -->
+                        <rect x="135" y="145" width="34" height="52" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                        <line x1="156" y1="125" x2="150" y2="155" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="145" cy="186" r="3" fill="#451A03"/>
+                        <circle cx="155" cy="188" r="3" fill="#451A03"/>
+                        <circle cx="161" cy="182" r="3" fill="#451A03"/>
+                        <!-- 美味小碗 -->
+                        <path d="M215 168 Q245 205 275 168 Z" fill="#38BDF8"/>
+                        <circle cx="245" cy="162" r="14" fill="#FBBF24"/>
+                    </svg>
+                `,
+                // 遊樂園摩天輪
+                park: `
+                    <svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="parkSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#BAE6FD"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="url(#parkSky)"/>
+                        <!-- 白雲 -->
+                        <circle cx="85" cy="60" r="22" fill="#FFFFFF" opacity="0.9"/>
+                        <circle cx="110" cy="60" r="26" fill="#FFFFFF" opacity="0.9"/>
+                        <circle cx="135" cy="64" r="18" fill="#FFFFFF" opacity="0.9"/>
+                        <!-- 摩天輪 -->
+                        <circle cx="235" cy="115" r="65" fill="none" stroke="#F43F5E" stroke-width="5"/>
+                        <circle cx="235" cy="115" r="45" fill="none" stroke="#FB7185" stroke-width="2"/>
+                        <line x1="235" y1="50" x2="235" y2="180" stroke="#F43F5E" stroke-width="2"/>
+                        <line x1="170" y1="115" x2="300" y2="115" stroke="#F43F5E" stroke-width="2"/>
+                        <line x1="189" y1="69" x2="281" y2="161" stroke="#F43F5E" stroke-width="2"/>
+                        <line x1="281" y1="69" x2="189" y2="161" stroke="#F43F5E" stroke-width="2"/>
+                        <!-- 支架 -->
+                        <path d="M200 205 L235 115 L270 205" fill="none" stroke="#475569" stroke-width="5"/>
+                        <!-- 草地 -->
+                        <rect y="195" width="400" height="45" fill="#34D399"/>
+                    </svg>
+                `
+            };
+            return illustrations[type] || illustrations.beach;
+        }
+
+        /* ==========================================
+           3. 初始化與 LocalStorage 讀寫
+           ========================================== */
+        function initApp() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    memories = JSON.parse(saved);
+                } catch (e) {
+                    memories = [...defaultMemories];
+                }
+            } else {
+                memories = [...defaultMemories];
+                saveMemories();
+            }
+
+            // 設定新增表單預設日期為今天
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('new-date').value = today;
+
+            renderMemories();
+            updateDashboardStats();
+        }
+
+        function saveMemories() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+            updateDashboardStats();
+        }
+
+        function confirmResetDefaults() {
+            memories = JSON.parse(JSON.stringify(defaultMemories));
+            saveMemories();
+            renderMemories();
+            showToast('✨ 已恢復為邱育的預設暑假精選回憶！');
+        }
+
+        /* ==========================================
+           4. 儀表板統計更新
+           ========================================== */
+        function updateDashboardStats() {
+            const totalMemories = memories.length;
+            const uniquePlaces = new Set(memories.map(m => m.location.trim())).size;
+            const totalLikes = memories.reduce((sum, m) => sum + (m.likes || 0), 0);
+
+            document.getElementById('stat-total-memories').textContent = totalMemories;
+            document.getElementById('stat-total-places').textContent = uniquePlaces;
+            document.getElementById('stat-total-likes').textContent = totalLikes;
+        }
+
+        /* ==========================================
+           5. 渲染拍立得相片牆與時光軸
+           ========================================== */
+        function renderMemories() {
+            const container = document.getElementById('memories-container');
+            const emptyState = document.getElementById('empty-state');
+
+            // 篩選條件過濾
+            const filtered = memories.filter(item => {
+                const matchCategory = currentCategory === '全部回憶' || item.category === currentCategory;
+                const keyword = currentSearch.toLowerCase();
+                const matchSearch = !keyword || 
+                    item.title.toLowerCase().includes(keyword) || 
+                    item.location.toLowerCase().includes(keyword) || 
+                    item.story.toLowerCase().includes(keyword);
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            // 依照檢視模式切換容器版型
+            if (currentViewMode === 'grid') {
+                container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-7';
+                container.innerHTML = filtered.map((mem, idx) => {
+                    // 微微隨機傾斜增加拍立得手感
+                    const tilts = ['-rotate-1', 'rotate-1', '-rotate-[0.8deg]', 'rotate-[0.8deg]'];
+                    const tiltClass = tilts[idx % tilts.length];
+                    const tapeColors = [
+                        'bg-orange-300/45',
+                        'bg-sky-300/45',
+                        'bg-emerald-300/45',
+                        'bg-amber-300/45'
+                    ];
+                    const tapeColor = tapeColors[idx % tapeColors.length];
+
+                    const coverHTML = mem.customImage 
+                        ? `<img src="${mem.customImage}" alt="${mem.title}" class="w-full h-full object-cover">`
+                        : getSummerIllustrationSVG(mem.coverType);
+
+                    return `
+                        <article 
+                            onclick="openDetailModal('${mem.id}')"
+                            class="polaroid-card ${tiltClass} cursor-pointer flex flex-col justify-between group"
+                        >
+                            <!-- 頂部和紙膠帶 -->
+                            <div class="washi-tape ${tapeColor}"></div>
+
+                            <div>
+                                <!-- 拍立得相片框 -->
+                                <div class="relative h-48 w-full rounded-xl overflow-hidden bg-slate-100 mb-3.5 border border-slate-100">
+                                    ${coverHTML}
+                                    <!-- 分類小標籤 -->
+                                    <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-bold shadow-sm">
+                                        ${getCategoryEmoji(mem.category)} ${mem.category}
+                                    </span>
+                                </div>
+
+                                <!-- 日期與地點 -->
+                                <div class="flex items-center justify-between text-xs text-slate-400 font-medium mb-1">
+                                    <span>📅 ${mem.date}</span>
+                                    <span class="truncate max-w-[130px] text-orange-500 font-bold">📍 ${mem.location}</span>
+                                </div>
+
+                                <!-- 手寫感標題 -->
+                                <h3 class="font-handwriting text-lg font-black text-slate-800 group-hover:text-orange-600 transition-colors line-clamp-1 mb-1.5">
+                                    ${mem.title}
+                                </h3>
+
+                                <!-- 故事摘要 -->
+                                <p class="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-4">
+                                    ${mem.story}
+                                </p>
+                            </div>
+
+                            <!-- 底部心情與愛心按鈕 -->
+                            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                                <span class="text-xs font-bold text-amber-600 truncate max-w-[140px]">
+                                    ${mem.mood}
+                                </span>
+
+                                <button 
+                                    onclick="quickLikeCard(event, '${mem.id}')"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 text-xs font-bold transition-transform active:scale-125"
+                                    title="點擊按讚"
+                                >
+                                    <span>❤️</span>
+                                    <span>${mem.likes || 0}</span>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } else {
+                // 夏日時光軸檢視模式 (Timeline)
+                const sortedByDate = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+                container.className = 'max-w-3xl mx-auto space-y-6 relative before:content-[""] before:absolute before:left-4 sm:before:left-6 before:top-2 before:bottom-2 before:w-1 before:bg-gradient-to-b before:from-orange-400 before:via-sky-400 before:to-emerald-400 before:rounded-full';
+                
+                container.innerHTML = sortedByDate.map(mem => {
+                    const coverHTML = mem.customImage 
+                        ? `<img src="${mem.customImage}" alt="${mem.title}" class="w-full h-full object-cover">`
+                        : getSummerIllustrationSVG(mem.coverType);
+
+                    return `
+                        <div class="relative pl-12 sm:pl-16">
+                            <!-- 時間軸節點圓點 -->
+                            <div class="absolute left-1.5 sm:left-3.5 top-6 w-6 h-6 rounded-full bg-white border-4 border-orange-500 shadow-md z-10"></div>
+                            
+                            <div onclick="openDetailModal('${mem.id}')" class="bg-white rounded-2xl p-4 sm:p-5 shadow-md hover:shadow-xl border border-orange-100 cursor-pointer transition-all flex flex-col sm:flex-row gap-4 items-center">
+                                <div class="w-full sm:w-44 h-36 rounded-xl overflow-hidden shrink-0 border border-slate-100">
+                                    ${coverHTML}
+                                </div>
+                                <div class="flex-1 w-full">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700 font-bold">📅 ${mem.date}</span>
+                                        <span class="text-sky-600 font-bold">📍 ${mem.location}</span>
+                                    </div>
+                                    <h3 class="font-handwriting text-xl font-black text-slate-800 mb-1.5">${mem.title}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 mb-3">${mem.story}</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-amber-600">${mem.mood}</span>
+                                        <button onclick="quickLikeCard(event, '${mem.id}')" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                                            ❤️ ${mem.likes || 0}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function getCategoryEmoji(cat) {
+            const map = {
+                '海邊戲水': '🏖️',
+                '美食探索': '🍧',
+                '好友出遊': '⛺',
+                '自我成長': '✨'
+            };
+            return map[cat] || '☀️';
+        }
+
+        /* ==========================================
+           6. 篩選、搜尋與檢視切換互動
+           ========================================== */
+        function setFilterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-orange-500 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-orange-100 hover:text-orange-700 transition-all';
+                }
+            });
+            renderMemories();
+        }
+
+        function handleSearch(val) {
+            currentSearch = val.trim();
+            renderMemories();
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            const gridBtn = document.getElementById('view-grid-btn');
+            const timeBtn = document.getElementById('view-timeline-btn');
+            
+            if (mode === 'grid') {
+                gridBtn.className = 'px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 font-bold transition-colors';
+                timeBtn.className = 'px-2.5 py-1 rounded-lg hover:bg-slate-100 text-slate-600 font-medium transition-colors';
+            } else {
+                timeBtn.className = 'px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 font-bold transition-colors';
+                gridBtn.className = 'px-2.5 py-1 rounded-lg hover:bg-slate-100 text-slate-600 font-medium transition-colors';
+            }
+            renderMemories();
+        }
+
+        /* ==========================================
+           7. 愛心按讚與噴發特效
+           ========================================== */
+        function quickLikeCard(event, id) {
+            event.stopPropagation();
+            const target = memories.find(m => m.id === id);
+            if (!target) return;
+
+            target.likes = (target.likes || 0) + 1;
+            saveMemories();
+            renderMemories();
+            spawnHeartParticles(event.clientX, event.clientY);
+        }
+
+        function likeCurrentMemory(event) {
+            if (!activeMemoryId) return;
+            const target = memories.find(m => m.id === activeMemoryId);
+            if (!target) return;
+
+            target.likes = (target.likes || 0) + 1;
+            document.getElementById('detail-likes-count').textContent = target.likes;
+            saveMemories();
+            renderMemories();
+            spawnHeartParticles(event.clientX, event.clientY);
+        }
+
+        function spawnHeartParticles(x, y) {
+            const emojis = ['❤️', '🧡', '💛', '✨', '💖'];
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'heart-particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
+                const distance = 55 + Math.random() * 45;
+                const tx = `${Math.cos(angle) * distance}px`;
+                const ty = `${Math.sin(angle) * distance - 25}px`;
+                const rot = `${Math.random() * 60 - 30}deg`;
+
+                particle.style.setProperty('--tx', tx);
+                particle.style.setProperty('--ty', ty);
+                particle.style.setProperty('--rot', rot);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 850);
+            }
+        }
+
+        /* ==========================================
+           8. 回憶詳情燈箱、編輯與刪除
+           ========================================== */
+        function openDetailModal(id) {
+            const mem = memories.find(m => m.id === id);
+            if (!mem) return;
+
+            activeMemoryId = id;
+
+            // 切換回檢視模式
+            document.getElementById('detail-view-mode').classList.remove('hidden');
+            document.getElementById('detail-edit-mode').classList.add('hidden');
+
+            // 填入封面
+            const coverContainer = document.getElementById('detail-cover-container');
+            coverContainer.innerHTML = mem.customImage 
+                ? `<img src="${mem.customImage}" alt="${mem.title}" class="w-full h-full object-cover">`
+                : getSummerIllustrationSVG(mem.coverType);
+
+            // 填入資訊
+            document.getElementById('detail-category-badge').textContent = `${getCategoryEmoji(mem.category)} ${mem.category}`;
+            document.getElementById('detail-date').textContent = `📅 ${mem.date}`;
+            document.getElementById('detail-mood').textContent = mem.mood;
+            document.getElementById('detail-title').textContent = mem.title;
+            document.getElementById('detail-location').textContent = mem.location;
+            document.getElementById('detail-story').textContent = mem.story;
+            document.getElementById('detail-likes-count').textContent = mem.likes || 0;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            activeMemoryId = null;
+        }
+
+        function switchDetailToEdit() {
+            const mem = memories.find(m => m.id === activeMemoryId);
+            if (!mem) return;
+
+            document.getElementById('edit-title').value = mem.title;
+            document.getElementById('edit-date').value = mem.date;
+            document.getElementById('edit-location').value = mem.location;
+            document.getElementById('edit-category').value = mem.category;
+            document.getElementById('edit-story').value = mem.story;
+
+            document.getElementById('detail-view-mode').classList.add('hidden');
+            document.getElementById('detail-edit-mode').classList.remove('hidden');
+        }
+
+        function cancelDetailEdit() {
+            document.getElementById('detail-edit-mode').classList.add('hidden');
+            document.getElementById('detail-view-mode').classList.remove('hidden');
+        }
+
+        function saveDetailEdit() {
+            const mem = memories.find(m => m.id === activeMemoryId);
+            if (!mem) return;
+
+            const newTitle = document.getElementById('edit-title').value.trim();
+            const newDate = document.getElementById('edit-date').value;
+            const newLocation = document.getElementById('edit-location').value.trim();
+            const newCategory = document.getElementById('edit-category').value;
+            const newStory = document.getElementById('edit-story').value.trim();
+
+            if (!newTitle || !newLocation || !newStory) {
+                showToast('⚠️ 標題、地點與故事內容不能留空喔！');
+                return;
+            }
+
+            mem.title = newTitle;
+            mem.date = newDate;
+            mem.location = newLocation;
+            mem.category = newCategory;
+            mem.story = newStory;
+
+            saveMemories();
+            renderMemories();
+            openDetailModal(mem.id);
+            showToast('✅ 回憶內容已成功更新！');
+        }
+
+        function deleteCurrentMemory() {
+            if (!activeMemoryId) return;
+            memories = memories.filter(m => m.id !== activeMemoryId);
+            saveMemories();
+            renderMemories();
+            closeDetailModal();
+            showToast('🗑️ 已移除該則暑假回憶');
+        }
+
+        /* ==========================================
+           9. 新增我的暑假回憶 (Creator Modal)
+           ========================================== */
+        function openCreatorModal() {
+            document.getElementById('new-memory-form').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('new-date').value = today;
+            clearUploadedPhoto();
+            document.getElementById('creator-modal').classList.remove('hidden');
+        }
+
+        function closeCreatorModal() {
+            document.getElementById('creator-modal').classList.add('hidden');
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById('upload-filename').textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImageDataUrl = e.target.result;
+                document.getElementById('upload-preview-img').src = uploadedImageDataUrl;
+                document.getElementById('upload-preview-box').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearUploadedPhoto() {
+            uploadedImageDataUrl = null;
+            document.getElementById('photo-upload-input').value = '';
+            document.getElementById('upload-filename').textContent = '未選擇檔案（將使用上方選取的夏日插畫）';
+            document.getElementById('upload-preview-box').classList.add('hidden');
+        }
+
+        function toggleCustomPhotoInput() {
+            // 若切換插畫且未移除本機照片，保留彈性
+        }
+
+        function handleCreateMemory(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('new-title').value.trim();
+            const date = document.getElementById('new-date').value;
+            const location = document.getElementById('new-location').value.trim();
+            const category = document.getElementById('new-category').value;
+            const mood = document.getElementById('new-mood').value;
+            const story = document.getElementById('new-story').value.trim();
+            const coverType = document.querySelector('input[name="coverType"]:checked').value;
+
+            const newMemory = {
+                id: 'mem-' + Date.now(),
+                title,
+                date,
+                location,
+                category,
+                mood,
+                coverType,
+                customImage: uploadedImageDataUrl,
+                likes: 1,
+                story
+            };
+
+            // 插入到最前面
+            memories.unshift(newMemory);
+            saveMemories();
+
+            // 重置篩選以確保新卡片立即可見
+            setFilterCategory('全部回憶');
+            closeCreatorModal();
+            showToast('🎉 太棒了！新的暑假回憶已貼上拍立得牆！');
+        }
+
+        /* ==========================================
+           10. 生成專屬暑假明信片 (Postcard Modal)
+           ========================================== */
+        function openPostcardModal() {
+            const featuredArt = document.getElementById('postcard-featured-art');
+            const summaryText = document.getElementById('postcard-summary-text');
+            const placesTags = document.getElementById('postcard-places-tags');
+
+            // 挑選愛心最多的一則回憶作為明信片主視覺
+            const topMemory = [...memories].sort((a, b) => (b.likes || 0) - (a.likes || 0))[0];
+
+            if (topMemory) {
+                featuredArt.innerHTML = topMemory.customImage 
+                    ? `<img src="${topMemory.customImage}" alt="${topMemory.title}" class="w-full h-full object-cover">`
+                    : getSummerIllustrationSVG(topMemory.coverType);
+            } else {
+                featuredArt.innerHTML = getSummerIllustrationSVG('sunrise');
+            }
+
+            const uniquePlaces = [...new Set(memories.map(m => m.location))];
+            const favTitle = topMemory ? `最難忘的是「${topMemory.title}」` : '充滿陽光與歡笑的每一天';
+
+            summaryText.textContent = `2026 年的暑假，邱育一共收藏了 ${memories.length} 段閃閃發光的回憶，走訪了 ${uniquePlaces.length} 個迷人角落！其中${favTitle}，這些美好的瞬間都將成為最珍貴的寶藏。`;
+
+            placesTags.innerHTML = uniquePlaces.slice(0, 5).map(place => `
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">
+                    📍 ${place}
+                </span>
+            `).join('');
+
+            document.getElementById('postcard-modal').classList.remove('hidden');
+        }
+
+        function closePostcardModal() {
+            document.getElementById('postcard-modal').classList.add('hidden');
+        }
+
+        function copyPostcardText() {
+            const text = document.getElementById('postcard-summary-text').textContent;
+            const shareContent = `☀️【邱育的2026暑假明信片】\n${text}\n#暑假最難忘回憶錄`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareContent;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('📋 已複製明信片文字，快去分享給朋友吧！');
+        }
+
+        /* ==========================================
+           11. Web Audio API 夏日風鈴氛圍音效
+           ========================================== */
+        let audioCtx = null;
+        let chimeInterval = null;
+        let isAudioPlaying = false;
+
+        function toggleSummerAudio() {
+            const btnIcon = document.getElementById('audio-icon');
+            const btnLabel = document.getElementById('audio-label');
+
+            if (!isAudioPlaying) {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    isAudioPlaying = true;
+                    btnIcon.textContent = '🎐';
+                    btnLabel.textContent = '夏日風鈴音效：開';
+
+                    playWindChimeNote();
+                    chimeInterval = setInterval(() => {
+                        if (Math.random() > 0.35) {
+                            playWindChimeNote();
+                        }
+                    }, 2200);
+
+                    showToast('🎐 已開啟夏日清涼風鈴音效');
+                } catch (e) {
+                    showToast('⚠️ 瀏覽器不支援音效播放');
+                }
+            } else {
+                isAudioPlaying = false;
+                clearInterval(chimeInterval);
+                btnIcon.textContent = '🔇';
+                btnLabel.textContent = '夏日風鈴音效：關';
+                showToast('🔇 已關閉風鈴音效');
+            }
+        }
+
+        function playWindChimeNote() {
+            if (!audioCtx || !isAudioPlaying) return;
+            // 五聲音階高音頻率，營造清脆夏日風鈴聲
+            const pentatonicFreqs = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+            const freq = pentatonicFreqs[Math.floor(Math.random() * pentatonicFreqs.length)];
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.85);
+        }
+
+        /* ==========================================
+           12. 輕量提示吐司訊息
+           ========================================== */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
+
+        // 點擊燈箱背景關閉
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') closeDetailModal();
+            if (e.target.id === 'creator-modal') closeCreatorModal();
+            if (e.target.id === 'postcard-modal') closePostcardModal();
+        });
+
+        // 啟動網頁
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
